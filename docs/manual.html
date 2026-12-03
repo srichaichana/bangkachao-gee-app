@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="th" xml:lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>คู่มือระบบติดตามพื้นที่สีเขียวบางกระเจ้า</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="manual.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="logo.png">
+</head>
+<body>
+<div class="bar"><img src="logo.png" alt="logo"><div><div class="t">ระบบติดตามพื้นที่สีเขียวบางกระเจ้า</div><div class="e">Bang Krachao Green Space Monitor</div></div>
+<nav><a href="./">แผนที่ / Map</a><a href="slides/bangkrachao_green_space_monitor.pdf" target="_blank">สไลด์ / Slides</a><a href="#" onclick="window.print();return false">พิมพ์ / Print</a></nav></div><main>
+<header id="title-block-header">
+<h1 class="title">คู่มือระบบติดตามพื้นที่สีเขียวบางกระเจ้า</h1>
+<p class="subtitle">Bang Krachao Green Space Monitor — User and
+Administrator Manual · 4 December 2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<h2 id="toc-title">สารบัญ / Contents</h2>
+<ul>
+<li><a href="#บทนำ" id="toc-บทนำ">1. บทนำ</a></li>
+<li><a href="#การเขาใชงาน" id="toc-การเขาใชงาน">2. การเข้าใช้งาน</a></li>
+<li><a href="#สวนประกอบหนาจอ" id="toc-สวนประกอบหนาจอ">3.
+ส่วนประกอบหน้าจอ</a></li>
+<li><a href="#วธใชงานทละขน" id="toc-วธใชงานทละขน">4.
+วิธีใช้งานทีละขั้น</a></li>
+<li><a href="#ชนขอมลและดชนดาวเทยม" id="toc-ชนขอมลและดชนดาวเทยม">5.
+ชั้นข้อมูลและดัชนีดาวเทียม</a></li>
+<li><a href="#การอานกราฟและสถต" id="toc-การอานกราฟและสถต">6.
+การอ่านกราฟและสถิติ</a></li>
+<li><a href="#การดาวนโหลดขอมล" id="toc-การดาวนโหลดขอมล">7.
+การดาวน์โหลดข้อมูล</a></li>
+<li><a href="#วธการคำนวณและขอจำกด" id="toc-วธการคำนวณและขอจำกด">8.
+วิธีการคำนวณและข้อจำกัด</a></li>
+<li><a href="#การดแลและอปเดตระบบ-สำหรบผดแล"
+id="toc-การดแลและอปเดตระบบ-สำหรบผดแล">9. การดูแลและอัปเดตระบบ
+(สำหรับผู้ดูแล)</a></li>
+<li><a href="#การแกปญหาเบองตน" id="toc-การแกปญหาเบองตน">10.
+การแก้ปัญหาเบื้องต้น</a></li>
+<li><a href="#แหลงขอมลและการอางอง" id="toc-แหลงขอมลและการอางอง">11.
+แหล่งข้อมูลและการอ้างอิง</a></li>
+</ul>
+</nav>
+<h2 id="บทนำ">1. บทนำ</h2>
+<p>ระบบนี้ใช้ติดตามพื้นที่สีเขียว ดัชนีจากดาวเทียม อุณหภูมิพื้นผิว (LST)
+และการกักเก็บคาร์บอนของบางกระเจ้า ตั้งแต่ปี 2015 ถึงปัจจุบัน และคาดการณ์แนวโน้มถึงปี
+2030 ระบบทำงานบน Google Earth Engine จึงไม่ต้องติดตั้งโปรแกรมใด ๆ
+เปิดผ่านเว็บเบราว์เซอร์ได้ทันที</p>
+<p><strong>พื้นที่ศึกษา:</strong> 6 ตำบลของอำเภอพระประแดง จังหวัดสมุทรปราการ
+รวมประมาณ 1,994 เฮกตาร์ (19.9 ตร.กม.)</p>
+<table>
+<thead>
+<tr class="header">
+<th>ตำบล</th>
+<th>Tambon</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>บางยอ</td>
+<td>Bang Yo</td>
+</tr>
+<tr class="even">
+<td>บางกะเจ้า</td>
+<td>Bang Kachao</td>
+</tr>
+<tr class="odd">
+<td>บางน้ำผึ้ง</td>
+<td>Bang Nam Phueng</td>
+</tr>
+<tr class="even">
+<td>บางกระสอบ</td>
+<td>Bang Krasop</td>
+</tr>
+<tr class="odd">
+<td>บางกอบัว</td>
+<td>Bang Ko Bua</td>
+</tr>
+<tr class="even">
+<td>ทรงคนอง</td>
+<td>Song Khanong</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ข้อมูลดาวเทียมที่ใช้</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ข้อมูล</th>
+<th>ความละเอียด</th>
+<th>ช่วงเวลา</th>
+<th>ใช้สำหรับ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Landsat 8/9 (USGS Collection 2)</td>
+<td>30 m</td>
+<td>2015–ปัจจุบัน</td>
+<td>ดัชนีพืชพรรณ, LST, พื้นที่สีเขียว, แนวโน้ม</td>
+</tr>
+<tr class="even">
+<td>Sentinel-2 (ESA)</td>
+<td>10 m</td>
+<td>2015–ปัจจุบัน</td>
+<td>ดัชนีพืชพรรณรายละเอียดสูง</td>
+</tr>
+<tr class="odd">
+<td>Sentinel-1 SAR (ESA)</td>
+<td>10 m</td>
+<td>2015–ปัจจุบัน</td>
+<td>ข้อมูลเรดาร์ ใช้ได้แม้มีเมฆ</td>
+</tr>
+<tr class="even">
+<td>Google Dynamic World</td>
+<td>10 m</td>
+<td>2015–ปัจจุบัน</td>
+<td>สิ่งปกคลุมดิน, คาร์บอน</td>
+</tr>
+<tr class="odd">
+<td>NASA GEDI L4B</td>
+<td>1 km</td>
+<td>2019–2021</td>
+<td>มวลชีวภาพอ้างอิง</td>
+</tr>
+</tbody>
+</table>
+<p>หน้าจอของระบบแสดงทั้งภาษาไทยและภาษาอังกฤษ</p>
+<h2 id="การเขาใชงาน">2. การเข้าใช้งาน</h2>
+<p>เปิดระบบได้สองทาง ทั้งสองทางใช้ได้ฟรีและไม่ต้องล็อกอิน</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ช่องทาง</th>
+<th>ลิงก์</th>
+<th>ใช้เมื่อ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>หน้าเว็บโครงการ (มีแถบหัวและโลโก้)</td>
+<td><a
+href="https://srichaichana.github.io/bangkachao-gee-app/">srichaichana.github.io/bangkachao-gee-app</a></td>
+<td>ใช้งานทั่วไปและเผยแพร่</td>
+</tr>
+<tr class="even">
+<td>แอป Earth Engine โดยตรง</td>
+<td><a
+href="https://ee-jamroon1.projects.earthengine.app/view/bangkachao-green-space-monitor">ee-jamroon1.projects.earthengine.app/view/bangkachao-green-space-monitor</a></td>
+<td>ต้องการพื้นที่แผนที่เต็มจอ</td>
+</tr>
+<tr class="odd">
+<td>โค้ดต้นฉบับ (GitHub)</td>
+<td><a
+href="https://github.com/srichaichana/bangkachao-gee-app">github.com/srichaichana/bangkachao-gee-app</a></td>
+<td>ผู้ดูแลระบบ และการอ้างอิงในบทความ</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ความต้องการของเครื่อง:</strong> เบราว์เซอร์ Chrome, Edge, Safari
+หรือ Firefox รุ่นปัจจุบัน และอินเทอร์เน็ตที่เสถียร ใช้บนมือถือได้
+แต่บนคอมพิวเตอร์จะดูกราฟและตารางได้สะดวกกว่า</p>
+<p>ครั้งแรกที่เปิด ระบบจะคำนวณสถิติปี 2015 ถึงปัจจุบัน ซึ่งใช้เวลาประมาณ 30–90 วินาที</p>
+<h2 id="สวนประกอบหนาจอ">3. ส่วนประกอบหน้าจอ</h2>
+<p>หน้าจอแบ่งเป็น 4 ส่วน: แถบหัวด้านบน แผงควบคุมด้านซ้าย แผนที่ด้านขวา
+และรายการชั้นข้อมูลที่มุมขวาบนของแผนที่</p>
+<figure>
+<img src="img/app_screen.jpg" alt="หน้าจอระบบ / App screen" />
+<figcaption aria-hidden="true">หน้าจอระบบ / App screen</figcaption>
+</figure>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ส่วน</th>
+<th>ตำแหน่ง</th>
+<th>สิ่งที่มี</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>แถบหัว</td>
+<td>บนสุด</td>
+<td>โลโก้ ชื่อระบบสองภาษา ปุ่ม เกี่ยวกับ / About ปุ่ม คู่มือ / Manual ปุ่ม สไลด์ /
+Slides และปุ่ม เต็มจอ / Full screen</td>
+</tr>
+<tr class="even">
+<td>แผงควบคุม</td>
+<td>ซ้าย</td>
+<td>1. ตัวควบคุมแผนที่ · 2. การเปลี่ยนแปลงและการคาดการณ์ · 3. สถิติรายตำบล · 4.
+ตรวจค่ารายจุด · 5. ดาวน์โหลดข้อมูล · คำอธิบายสัญลักษณ์และวิธีการ</td>
+</tr>
+<tr class="odd">
+<td>แผนที่</td>
+<td>ขวา</td>
+<td>ภาพดาวเทียมพื้นหลัง ชั้นข้อมูลที่เลือก เส้นขอบ 6 ตำบล (สีขาว) และพื้นที่วิเคราะห์
+(สีเหลือง)</td>
+</tr>
+<tr class="even">
+<td>รายการชั้นข้อมูล (Layers)</td>
+<td>มุมขวาบนของแผนที่</td>
+<td>ติ๊กเปิดหรือปิดชั้นข้อมูล และเลื่อนแถบปรับความโปร่งใส</td>
+</tr>
+</tbody>
+</table>
+<p>แผงซ้ายเลื่อนขึ้นลงได้ และลากเส้นแบ่งระหว่างแผงกับแผนที่เพื่อปรับความกว้างได้</p>
+<h2 id="วธใชงานทละขน">4. วิธีใช้งานทีละขั้น</h2>
+<p>ตัวเลือกทั้งหมดอยู่ในส่วน “1. ตัวควบคุมแผนที่ / Map controls” ของแผงซ้าย
+เปลี่ยนค่าใดแล้วแผนที่จะอัปเดตเอง ไม่ต้องกดปุ่มยืนยัน</p>
+<ol type="1">
+<li><strong>เลือกพื้นที่ (พื้นที่ / Area):</strong> เลือก “ทั้ง 6 ตำบล” หรือตำบลเดียว
+แผนที่จะซูมไปยังพื้นที่นั้น และกราฟ แนวโน้ม และค่าคาดการณ์ปี 2030
+จะคำนวณใหม่เฉพาะพื้นที่นั้น</li>
+<li><strong>เลือกปี (ปี / Year):</strong> เลือกได้ตั้งแต่ปี 2015 ถึงปีปัจจุบัน
+ค่าเริ่มต้นคือปีที่ข้อมูลครบทั้งปีล่าสุด ปีปัจจุบันใช้ข้อมูลถึงวันนี้เท่านั้น</li>
+<li><strong>เลือกดาวเทียม (ดาวเทียม / Sensor):</strong>
+<ul>
+<li>Landsat 8/9 (30 m): เหมาะสำหรับเปรียบเทียบย้อนหลังถึงปี 2015 และเป็นแหล่งข้อมูล
+LST</li>
+<li>Sentinel-2 (10 m): ละเอียดกว่า เหมาะสำหรับดูรายละเอียดในพื้นที่</li>
+<li>Sentinel-1 SAR (10 m): ข้อมูลเรดาร์ ใช้ได้แม้ช่วงฤดูฝนที่มีเมฆมาก</li>
+</ul></li>
+<li><strong>เลือกดัชนี (ดัชนี / Index):</strong> รายการเปลี่ยนตามดาวเทียมที่เลือก
+ใต้ตัวเลือกจะมีคำอธิบายดัชนีและแถบสี (ดูหัวข้อ 5)</li>
+<li><strong>เลือกวิธีคำนวณคาร์บอน (คาร์บอน / Carbon):</strong>
+<ul>
+<li>วิธีสิ่งปกคลุมดิน / Land-cover method: ใช้ค่ามวลชีวภาพตามประเภทสิ่งปกคลุมดินจาก
+Dynamic World</li>
+<li>แบบจำลอง NDVI / NDVI model: คำนวณมวลชีวภาพจากค่า NDVI ของ Landsat</li>
+</ul></li>
+<li><strong>เปิดชั้นข้อมูลเพิ่ม:</strong> ที่ปุ่ม Layers มุมขวาบนของแผนที่ ติ๊กชั้นที่ต้องการ
+เช่น LST คาร์บอน หรือแผนที่แนวโน้ม</li>
+<li><strong>ดูค่ารายจุด:</strong> คลิกจุดใดก็ได้บนแผนที่ ค่าทั้งหมด ณ
+จุดนั้นจะแสดงในส่วน “4. ตรวจค่ารายจุด” (ดูหัวข้อ 6)</li>
+</ol>
+<h2 id="ชนขอมลและดชนดาวเทยม">5. ชั้นข้อมูลและดัชนีดาวเทียม</h2>
+<p>ดัชนีพืชพรรณมีค่าสูง (สีเขียวเข้ม) ในพื้นที่ที่มีต้นไม้หนาแน่น
+ส่วนดัชนีน้ำและสิ่งปลูกสร้างมีค่าสูงในพื้นที่แหล่งน้ำและเมือง</p>
+<p><strong>ดัชนีจากดาวเทียมแสง (Landsat 8/9 และ Sentinel-2)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>ดัชนี</th>
+<th>ความหมาย</th>
+<th>ช่วงค่าบนแผนที่</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NDVI</td>
+<td>ความเขียวของพืชพรรณ</td>
+<td>0 ถึง 0.8</td>
+</tr>
+<tr class="even">
+<td>EVI</td>
+<td>พืชพรรณที่มีเรือนยอดหนาแน่น</td>
+<td>0 ถึง 0.6</td>
+</tr>
+<tr class="odd">
+<td>SAVI</td>
+<td>พืชพรรณ ปรับแก้ผลของดิน</td>
+<td>0 ถึง 0.6</td>
+</tr>
+<tr class="even">
+<td>NDWI</td>
+<td>แหล่งน้ำผิวดิน</td>
+<td>−0.5 ถึง 0.5</td>
+</tr>
+<tr class="odd">
+<td>MNDWI</td>
+<td>แหล่งน้ำ (แบบปรับปรุง)</td>
+<td>−0.5 ถึง 0.5</td>
+</tr>
+<tr class="even">
+<td>NDBI</td>
+<td>สิ่งปลูกสร้าง</td>
+<td>−0.5 ถึง 0.3</td>
+</tr>
+<tr class="odd">
+<td>NDMI</td>
+<td>ความชื้นในพืชพรรณ</td>
+<td>−0.3 ถึง 0.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ดัชนีจากเรดาร์ (Sentinel-1 SAR)</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>ดัชนี</th>
+<th>ความหมาย</th>
+<th>ช่วงค่าบนแผนที่</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VH</td>
+<td>การสะท้อนกลับแบบ VH (dB) บอกปริมาตรเรือนยอด</td>
+<td>−28 ถึง −8 dB</td>
+</tr>
+<tr class="even">
+<td>VV</td>
+<td>การสะท้อนกลับแบบ VV (dB)</td>
+<td>−20 ถึง 0 dB</td>
+</tr>
+<tr class="odd">
+<td>VH_VV</td>
+<td>อัตราส่วน VH ต่อ VV (dB)</td>
+<td>−15 ถึง −3 dB</td>
+</tr>
+<tr class="even">
+<td>RVI</td>
+<td>ดัชนีพืชพรรณจากเรดาร์</td>
+<td>0 ถึง 1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ชั้นข้อมูลอื่นในรายการ Layers</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ชั้นข้อมูล</th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ภาพสีผสม / Composite</td>
+<td>ภาพสีจริงรายปีจากดาวเทียมที่เลือก</td>
+</tr>
+<tr class="even">
+<td>สิ่งปกคลุมดิน / Land cover</td>
+<td>ประเภทสิ่งปกคลุมดินจาก Dynamic World</td>
+</tr>
+<tr class="odd">
+<td>พื้นที่สีเขียว / Green area</td>
+<td>พิกเซลที่ Landsat NDVI ≥ 0.40</td>
+</tr>
+<tr class="even">
+<td>อุณหภูมิพื้นผิว / LST</td>
+<td>อุณหภูมิพื้นผิวรายปี (°C) จาก Landsat</td>
+</tr>
+<tr class="odd">
+<td>คาร์บอน / Carbon stock</td>
+<td>คาร์บอนต่อพื้นที่ (tC/ha) ตามวิธีที่เลือก</td>
+</tr>
+<tr class="even">
+<td>มวลชีวภาพ GEDI L4B</td>
+<td>มวลชีวภาพเหนือพื้นดินจาก NASA (Mg/ha, 1 km) ใช้เป็นค่าอ้างอิง</td>
+</tr>
+<tr class="odd">
+<td>แนวโน้ม NDVI / LST ต่อปี</td>
+<td>อัตราการเปลี่ยนแปลงต่อปี 2015–2025 (Sen’s slope)</td>
+</tr>
+<tr class="even">
+<td>NDVI / พื้นที่สีเขียว / LST คาดการณ์ 2030</td>
+<td>ค่าที่ได้จากการต่อแนวโน้มถึงปี 2030</td>
+</tr>
+<tr class="odd">
+<td>ขอบเขต 6 ตำบล / พื้นที่วิเคราะห์</td>
+<td>เส้นขอบสีขาว และพื้นที่ที่เลือกสีเหลือง</td>
+</tr>
+</tbody>
+</table>
+<h2 id="การอานกราฟและสถต">6. การอ่านกราฟและสถิติ</h2>
+<p>ส่วนที่ 2–4 ของแผงซ้ายแสดงผลการวิเคราะห์ของพื้นที่ที่เลือก ส่วนที่ 2
+คำนวณครั้งเดียวต่อพื้นที่ ส่วนที่ 3 คำนวณใหม่เมื่อเปลี่ยนปี และส่วนที่ 4 ทำงานเมื่อคลิกแผนที่</p>
+<p><strong>ส่วนที่ 2: การเปลี่ยนแปลง 2015–ปัจจุบัน และคาดการณ์ถึง
+2030</strong></p>
+<ul>
+<li><strong>สรุปตัวเลข:</strong> เปรียบเทียบปี 2015 กับปีล่าสุดที่มีข้อมูลครบทั้งปี ได้แก่
+พื้นที่สีเขียว (ha และ %) NDVI เฉลี่ย LST เฉลี่ย และคาร์บอน (tC และ tCO2e)
+พร้อมค่าคาดการณ์ปี 2030</li>
+<li><strong>กราฟ 4 กราฟ:</strong> พื้นที่สีเขียว · ดัชนีดาวเทียม (NDVI, EVI,
+NDBI) · อุณหภูมิพื้นผิว · การกักเก็บคาร์บอน</li>
+<li><strong>วิธีอ่านกราฟ:</strong> จุดและเส้นทึบคือค่าที่วัดได้จริงแต่ละปี
+เส้นประสีเทาคือแนวโน้มเชิงเส้นที่ต่อไปถึงปี 2030 ชื่อกราฟระบุอัตราการเปลี่ยนแปลงต่อปี
+(Trend … /yr)</li>
+<li><strong>ข้อควรระวัง:</strong> ค่าปีปัจจุบันใช้ข้อมูลไม่ครบปี
+จึงไม่นำมาคำนวณเส้นแนวโน้ม</li>
+</ul>
+<p><strong>ส่วนที่ 3: สถิติรายตำบล (ปีที่เลือก)</strong></p>
+<p>ตารางแสดงทุกตำบลเสมอ ไม่ว่าจะเลือกพื้นที่ใดไว้ คอลัมน์ได้แก่ พื้นที่ (ha) · พื้นที่สีเขียว
+(ha และ %) · NDVI · LST (°C) · คาร์บอน (tC) · tCO2e
+คาร์บอนในตารางใช้วิธีสิ่งปกคลุมดิน</p>
+<p><strong>ส่วนที่ 4: ตรวจค่ารายจุด</strong></p>
+<p>คลิกบนแผนที่แล้วจะได้:</p>
+<ul>
+<li>พิกัด (Lon, Lat) และปีที่เลือก</li>
+<li>ค่าดัชนีจาก Landsat, Sentinel-2 และ Sentinel-1 ณ จุดนั้น</li>
+<li>LST และแนวโน้ม LST ต่อปี</li>
+<li>ประเภทสิ่งปกคลุมดิน และคาร์บอน (tC/ha) จากทั้งสองวิธี</li>
+<li>กราฟ NDVI และ LST รายปีของจุดนั้น ตั้งแต่ปี 2015</li>
+</ul>
+<p>ทุกกราฟมีปุ่มขยายมุมขวาบน กดแล้วจะเปิดหน้าต่างใหม่ที่ดาวน์โหลดเป็น CSV, SVG หรือ PNG
+ได้</p>
+<h2 id="การดาวนโหลดขอมล">7. การดาวน์โหลดข้อมูล</h2>
+<p>ลิงก์ดาวน์โหลดอยู่ในส่วน “5. ดาวน์โหลดข้อมูล” และใต้กราฟในส่วนที่ 2
+ไฟล์จะตัดตามพื้นที่และปีที่เลือกอยู่</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ไฟล์</th>
+<th>รูปแบบ</th>
+<th>ความละเอียด</th>
+<th>เปิดด้วย</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ดัชนีที่เลือก</td>
+<td>GeoTIFF</td>
+<td>30 m (Landsat) หรือ 10 m (Sentinel)</td>
+<td>QGIS, ArcGIS</td>
+</tr>
+<tr class="even">
+<td>อุณหภูมิพื้นผิว LST</td>
+<td>GeoTIFF</td>
+<td>30 m</td>
+<td>QGIS, ArcGIS</td>
+</tr>
+<tr class="odd">
+<td>คาร์บอน tC/ha</td>
+<td>GeoTIFF</td>
+<td>10 m</td>
+<td>QGIS, ArcGIS</td>
+</tr>
+<tr class="even">
+<td>ตารางสถิติรายปี</td>
+<td>CSV</td>
+<td>รายปี 2015–ปัจจุบัน</td>
+<td>Excel</td>
+</tr>
+</tbody>
+</table>
+<p>ตาราง CSV มีคอลัมน์ <code>year</code>, <code>green_landsat_ha</code>,
+<code>green_dw_ha</code>, <code>NDVI</code>, <code>EVI</code>,
+<code>NDBI</code>, <code>LST</code>, <code>carbon_lc_tC</code> และ
+<code>carbon_ndvi_tC</code> ลิงก์ดาวน์โหลดสร้างใหม่ทุกครั้งที่เปลี่ยนปีหรือพื้นที่
+และใช้ได้ชั่วคราว จึงควรดาวน์โหลดทันที</p>
+<h2 id="วธการคำนวณและขอจำกด">8. วิธีการคำนวณและข้อจำกัด</h2>
+<p>ค่าทุกค่าคำนวณจากภาพค่ามัธยฐานรายปี (annual median composite)
+ของภาพที่ไม่มีเมฆ</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ผลลัพธ์</th>
+<th>วิธีคำนวณ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>พื้นที่สีเขียว</td>
+<td>Landsat NDVI ≥ 0.40 และ Dynamic World ประเภทต้นไม้ หญ้า พืชพรรณน้ำท่วมขัง
+พื้นที่เกษตร และไม้พุ่ม</td>
+</tr>
+<tr class="even">
+<td>อุณหภูมิพื้นผิว (LST)</td>
+<td>Landsat ST_B10 × 0.00341802 + 149.0 − 273.15 (°C) เวลาประมาณ 10:30
+น.</td>
+</tr>
+<tr class="odd">
+<td>คาร์บอน</td>
+<td>AGB × (1 + 0.24) × 0.47 = tC และ tC × 44/12 = tCO2e</td>
+</tr>
+<tr class="even">
+<td>แนวโน้มในกราฟ</td>
+<td>เส้นตรง least squares ของปีที่มีข้อมูลครบ 2015–2025</td>
+</tr>
+<tr class="odd">
+<td>แผนที่แนวโน้ม</td>
+<td>Sen’s slope รายพิกเซล</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ข้อจำกัดที่ต้องระบุเมื่อนำผลไปใช้</strong></p>
+<ul>
+<li><strong>ค่าคาร์บอนเป็นค่าประมาณ:</strong>
+ค่ามวลชีวภาพเริ่มต้นไม่ได้ปรับเทียบกับแปลงสำรวจในบางกระเจ้า
+ห้ามใช้เป็นค่าคาร์บอนเครดิตหรือรายงานทางการ</li>
+<li><strong>การคาดการณ์ปี 2030</strong> เป็นการต่อเส้นแนวโน้ม
+ไม่ได้คำนึงถึงนโยบายหรือการเปลี่ยนการใช้ที่ดินในอนาคต</li>
+<li><strong>Sentinel-2 ก่อนปี 2019</strong> เป็นค่าสะท้อนชั้นบนบรรยากาศ (L1C)
+การเปรียบเทียบย้อนหลังถึง 2015 ควรใช้ Landsat</li>
+<li><strong>ฤดูฝน (พฤษภาคม–ตุลาคม)</strong> มีเมฆมาก
+บางเดือนอาจไม่มีค่าในกราฟรายเดือน</li>
+<li><strong>ความละเอียด 30 m ของ Landsat</strong>
+ไม่เหมาะกับพื้นที่สีเขียวขนาดเล็กกว่าประมาณ 0.1 ha</li>
+</ul>
+<h2 id="การดแลและอปเดตระบบ-สำหรบผดแล">9. การดูแลและอัปเดตระบบ
+(สำหรับผู้ดูแล)</h2>
+<p>ระบบมี 3 ส่วนที่แก้ไขแยกกัน: โค้ดแอปอยู่ใน Earth Engine หน้าเว็บอยู่บน GitHub
+Pages และสำเนาโค้ดอยู่บน GitHub การแก้ไฟล์ <code>gee/app.js</code> บน GitHub
+ไม่ทำให้แอปเปลี่ยน</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ส่วน</th>
+<th>อยู่ที่</th>
+<th>แก้ไขเมื่อ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>โค้ดแอป</td>
+<td>Earth Engine Code Editor, repository <code>bangkachao</code> ไฟล์
+<code>app</code> (โปรเจกต์ ee-jamroon1)</td>
+<td>ต้องการเปลี่ยนฟังก์ชัน ค่าตั้งต้น หรือข้อความ</td>
+</tr>
+<tr class="even">
+<td>หน้าเว็บ (แถบหัว โลโก้ คู่มือ สไลด์)</td>
+<td>GitHub โฟลเดอร์ <code>docs/</code></td>
+<td>เปลี่ยนชื่อ โลโก้ คำอธิบาย ลิงก์แอป คู่มือ หรือสไลด์</td>
+</tr>
+<tr class="odd">
+<td>โลโก้ในแอป</td>
+<td>Earth Engine asset
+<code>projects/ee-jamroon1/assets/bangkachao/logo</code></td>
+<td>เปลี่ยนโลโก้</td>
+</tr>
+<tr class="even">
+<td>สำเนาโค้ด</td>
+<td>GitHub โฟลเดอร์ <code>gee/</code>, <code>boundary/</code>,
+<code>python/</code></td>
+<td>หลังแก้โค้ดใน Earth Engine ทุกครั้ง</td>
+</tr>
+</tbody>
+</table>
+<p><strong>แก้โค้ดแอปและเผยแพร่ใหม่</strong></p>
+<ol type="1">
+<li>เปิด <a
+href="https://code.earthengine.google.com">code.earthengine.google.com</a>
+แล้วเปิดไฟล์ <code>app</code> ใน repository <code>bangkachao</code></li>
+<li>แก้โค้ด กด <strong>Save</strong> และ <strong>Run</strong>
+เพื่อทดสอบ</li>
+<li>กด <strong>Apps</strong> → เลือกแอป
+<code>bangkachao-green-space-monitor</code> →
+<strong>Update</strong></li>
+<li>คัดลอกโค้ดไปแทน <code>gee/app.js</code> บน GitHub เพื่อให้สำเนาตรงกัน</li>
+</ol>
+<p><strong>ค่าตั้งที่แก้บ่อยในโค้ด (ส่วน <code>CONFIG</code> และ
+<code>CARBON</code> ต้นไฟล์)</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>ค่าตั้ง</th>
+<th>ค่าปัจจุบัน</th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>startYear</code></td>
+<td>2015</td>
+<td>ปีแรกของการวิเคราะห์</td>
+</tr>
+<tr class="even">
+<td><code>projectTo</code></td>
+<td>2030</td>
+<td>ปีที่คาดการณ์</td>
+</tr>
+<tr class="odd">
+<td><code>greenNdvi</code></td>
+<td>0.40</td>
+<td>เกณฑ์ NDVI ของพื้นที่สีเขียว</td>
+</tr>
+<tr class="even">
+<td><code>logoSize</code></td>
+<td>90</td>
+<td>ขนาดโลโก้ (พิกเซล)</td>
+</tr>
+<tr class="odd">
+<td><code>userLayers</code></td>
+<td>(ว่าง)</td>
+<td>ชั้นข้อมูลเพิ่มเติมของโครงการ</td>
+</tr>
+<tr class="even">
+<td><code>agbByClass</code></td>
+<td>0, 120, 6, 90, 10, 40, 0, 0, 0</td>
+<td>มวลชีวภาพ (t/ha) ตามประเภท Dynamic World</td>
+</tr>
+<tr class="odd">
+<td><code>ndviModel</code></td>
+<td>a = 5.0, b = 4.5</td>
+<td>AGB = a × exp(b × NDVI)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>เพิ่มชั้นข้อมูลของโครงการ</strong></p>
+<ol type="1">
+<li>อัปโหลดไฟล์เข้า Earth Engine ด้วย <code>python/upload_assets.py</code>
+หรือเมนู <strong>Assets → NEW</strong> ใน Code Editor</li>
+<li>เปิด asset → <strong>Share</strong> → ติ๊ก <strong>Anyone can
+read</strong> ไม่อย่างนั้นผู้เข้าชมจะมองไม่เห็น</li>
+<li>เพิ่มรายการใน <code>CONFIG.userLayers</code> เช่น
+<code>{name: 'Land use', id: 'projects/ee-jamroon1/assets/bangkachao/landuse', type: 'vector', vis: {color: 'ff7f00', width: 1}, shown: true}</code></li>
+<li>Save → Run → Apps → Update</li>
+</ol>
+<p><strong>แก้หน้าเว็บบน GitHub</strong></p>
+<p>เปิดไฟล์ในโฟลเดอร์ <code>docs/</code> บน GitHub กดรูปดินสอ แก้แล้วกด
+<strong>Commit changes</strong> หน้าเว็บจะอัปเดตภายใน 1–2 นาที ค่าที่แก้บ่อยใน
+<code>index.html</code>: <code>APP_URL</code> (ลิงก์แอป) และ
+<code>--crop-top</code> (ความสูงของแถบ Earth Engine ที่ซ่อนไว้ ตอนนี้คือ 64px)
+คู่มือนี้แก้ที่ <code>docs/manual.md</code> แล้วสร้าง <code>manual.html</code>
+ใหม่</p>
+<h2 id="การแกปญหาเบองตน">10. การแก้ปัญหาเบื้องต้น</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>อาการ</th>
+<th>สาเหตุ</th>
+<th>วิธีแก้</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ขึ้น “Not ready”</td>
+<td>เพิ่งกด Publish หรือ Update</td>
+<td>รอ 5–15 นาที แล้วรีเฟรช</td>
+</tr>
+<tr class="even">
+<td>กราฟขึ้นว่ากำลังคำนวณนาน</td>
+<td>คำนวณ 12 ปีพร้อมกัน</td>
+<td>รอสูงสุดประมาณ 90 วินาที ถ้าไม่ขึ้นให้รีเฟรช</td>
+</tr>
+<tr class="odd">
+<td>เห็นแถบ “Google Earth Engine Apps” ใต้แถบหัว</td>
+<td>ค่า <code>--crop-top</code> น้อยเกินไป</td>
+<td>เพิ่มค่าใน <code>docs/index.html</code> เช่น 70px</td>
+</tr>
+<tr class="even">
+<td>ชื่อด้านบนของแผงซ้ายถูกตัด</td>
+<td>ค่า <code>--crop-top</code> มากเกินไป</td>
+<td>ลดค่า เช่น 58px</td>
+</tr>
+<tr class="odd">
+<td>ไม่เห็นโลโก้ในแอป</td>
+<td>asset โลโก้ไม่ได้แชร์สาธารณะ</td>
+<td>ตั้ง asset เป็น Anyone can read</td>
+</tr>
+<tr class="even">
+<td>ชั้นข้อมูลของโครงการไม่แสดง</td>
+<td>asset ไม่ได้แชร์ หรือ ID ผิด</td>
+<td>ตรวจ ID ใน <code>userLayers</code> และการแชร์</td>
+</tr>
+<tr class="odd">
+<td>บางพิกเซลว่าง หรือค่าเป็น n/a</td>
+<td>มีเมฆปกคลุมตลอดปี</td>
+<td>เลือกปีอื่น หรือใช้ Sentinel-1 SAR</td>
+</tr>
+<tr class="even">
+<td>ลิงก์ดาวน์โหลดใช้ไม่ได้</td>
+<td>ลิงก์หมดอายุ</td>
+<td>เปลี่ยนปีแล้วเปลี่ยนกลับ เพื่อสร้างลิงก์ใหม่</td>
+</tr>
+<tr class="odd">
+<td>หน้าเว็บไม่เปลี่ยนหลังแก้ GitHub</td>
+<td>เบราว์เซอร์จำหน้าเก่า</td>
+<td>กด Cmd + Shift + R (Mac) หรือ Ctrl + Shift + R (Windows)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="แหลงขอมลและการอางอง">11. แหล่งข้อมูลและการอ้างอิง</h2>
+<p>เมื่อนำภาพหรือตัวเลขจากระบบไปใช้ ให้อ้างอิงแหล่งข้อมูลดาวเทียมและโค้ดของระบบ</p>
+<ul>
+<li><strong>Landsat 8/9 Collection 2 Level-2:</strong> USGS (Earth
+Engine: <code>LANDSAT/LC08/C02/T1_L2</code>,
+<code>LANDSAT/LC09/C02/T1_L2</code>)</li>
+<li><strong>Sentinel-2 L1C/L2A และ Sentinel-1 GRD:</strong> Copernicus,
+ESA (<code>COPERNICUS/S2_HARMONIZED</code>,
+<code>COPERNICUS/S2_SR_HARMONIZED</code>,
+<code>COPERNICUS/S1_GRD</code>)</li>
+<li><strong>Cloud Score+:</strong> Google
+(<code>GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED</code>)</li>
+<li><strong>Dynamic World V1:</strong> Google และ World Resources
+Institute (<code>GOOGLE/DYNAMICWORLD/V1</code>)</li>
+<li><strong>GEDI L4B V2:</strong> NASA / University of Maryland
+(<code>LARSE/GEDI/GEDI04_B_002</code>)</li>
+<li><strong>ขอบเขต 6 ตำบล:</strong> ไฟล์ <code>Bangkrachao.shp</code>
+ของโครงการ (สำเนาอยู่ที่
+<code>boundary/bangkrachao_6tambon.geojson</code>)</li>
+<li><strong>โค้ดของระบบ:</strong> <a
+href="https://github.com/srichaichana/bangkachao-gee-app">github.com/srichaichana/bangkachao-gee-app</a></li>
+<li><strong>สไลด์นำเสนอ:</strong> <a
+href="slides/bangkrachao_green_space_monitor.pdf">slides/bangkrachao_green_space_monitor.pdf</a>
+· <a href="slides/bangkrachao_green_space_monitor.pptx">.pptx</a></li>
+</ul>
+</main>
+</body>
+</html>
