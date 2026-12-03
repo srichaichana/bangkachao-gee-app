@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปผลและรายงาน | Bang Krachao Green Space Monitor</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--g:#1b5e20;--gd:#0f3d2e;--gold:#c9a227}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Sarabun',system-ui,sans-serif;color:#1f2a24;background:#f6f9f6;line-height:1.65}
+  .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:8px 20px;background:linear-gradient(90deg,var(--gd),var(--g));color:#fff;border-bottom:3px solid var(--gold)}
+  .bar img{height:48px;background:#fff;border-radius:6px;padding:3px}
+  .bar .t{font-weight:700;font-size:18px;line-height:1.2}.bar .e{font-size:12px;opacity:.85}
+  .bar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .bar a{color:#fff;text-decoration:none;font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:4px 12px;background:rgba(255,255,255,.1)}
+  .bar a:hover{background:rgba(255,255,255,.25)}
+  main{max-width:1100px;margin:24px auto;padding:0 20px}
+  h1{color:var(--g);font-size:28px;margin:0 0 2px} .sub{color:#607d8b;margin:0 0 18px}
+  h2{color:var(--g);font-size:20px;margin:28px 0 10px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:#fff;border-radius:10px;padding:16px 18px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+  .card .num{font-size:30px;font-weight:700;color:var(--g);line-height:1.1}
+  .card .num.warn{color:#c62828}
+  .card .lbl{font-weight:600;margin-top:4px} .card .det{font-size:13px;color:#607d8b}
+  .box{background:#fff;border-radius:10px;padding:14px 22px;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+  .box li{margin:6px 0}
+  .dl{display:flex;gap:10px;flex-wrap:wrap}
+  .dl a{display:inline-block;text-decoration:none;background:var(--g);color:#fff;border-radius:8px;padding:9px 16px;font-weight:600}
+  .dl a.alt{background:#fff;color:var(--g);border:1px solid var(--g)}
+  .note{font-size:13px;color:#607d8b;margin-top:8px}
+  iframe{width:100%;height:85vh;border:1px solid #cfd8dc;border-radius:8px;background:#fff}
+  @media(max-width:700px){.bar .e{display:none}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="bar"><img src="logo.png" alt="logo">
+  <div><div class="t">ระบบติดตามพื้นที่สีเขียวบางกระเจ้า</div><div class="e">Bang Krachao Green Space Monitor</div></div>
+  <nav><a href="./">แผนที่ / Map</a><a href="manual.html">คู่มือ / Manual</a><a href="slides/bangkrachao_green_space_monitor.pdf" target="_blank">สไลด์ / Slides</a></nav>
+</div>
+<main>
+  <h1>สรุปผลและรายงาน</h1>
+  <p class="sub">Summary and report · ข้อมูลรายปี 2015–2026 ของ 6 ตำบล บางกระเจ้า (ส่งออกจาก Google Earth Engine วันที่ 3 ธันวาคม 2026)</p>
+
+  <div class="cards">
+    <div class="card"><div class="num">68.6%</div><div class="lbl">พื้นที่สีเขียว ปี 2025</div><div class="det">8,555.8 ไร่ จาก 12,463.4 ไร่ · ปี 2015 = 72.1% (8,989.4 ไร่)</div></div>
+    <div class="card"><div class="num warn">−44.0 ไร่/ปี</div><div class="lbl">แนวโน้มพื้นที่สีเขียว 2015–2025</div><div class="det">ลดลงอย่างมีนัยสำคัญ (p = 0.037) รวมราว 434 ไร่</div></div>
+    <div class="card"><div class="num warn">บางยอ</div><div class="lbl">ลดลงเร็วที่สุด</div><div class="det">73.9% → 65.9% (−0.75 จุดร้อยละ/ปี, p &lt; 0.01)</div></div>
+    <div class="card"><div class="num">35.6 °C</div><div class="lbl">LST เฉลี่ย 2015–2025</div><div class="det">แกว่ง 33.6–37.5 °C ตามสภาพอากาศ ไม่มีแนวโน้มที่มีนัยสำคัญ</div></div>
+  </div>
+
+  <h2>สรุปผล</h2>
+  <div class="box"><ul>
+    <li><b>พื้นที่สีเขียวลดลงอย่างต่อเนื่อง:</b> ทั้ง 6 ตำบลลดลงประมาณ 44 ไร่ต่อปี แต่บางกระเจ้ายังมีพื้นที่สีเขียวเกือบร้อยละ 69 ของพื้นที่ทั้งหมด หรือเกือบร้อยละ 86 ของพื้นที่บก</li>
+    <li><b>บางยอเป็นพื้นที่ที่ควรเฝ้าระวังมากที่สุด:</b> พื้นที่สีเขียวลดลงเร็วที่สุด และ Dynamic World แสดงสิ่งปลูกสร้างเพิ่มขึ้นอย่างมีนัยสำคัญ ทรงคนองและบางกระสอบควรติดตามรองลงมา</li>
+    <li><b>บางกะเจ้าและบางกอบัวยังเป็นแกนสีเขียวหลัก:</b> เขียวที่สุด (78%) และอุณหภูมิพื้นผิวต่ำที่สุด ควรเป็นพื้นที่อนุรักษ์ลำดับแรก</li>
+    <li><b>ตำบลที่เขียวกว่ามีแนวโน้มเย็นกว่า:</b> r = −0.76 (p = 0.08, n = 6) สนับสนุนบทบาทการลดความร้อนของพื้นที่สีเขียว แต่ยังไม่มีนัยสำคัญเพราะมีเพียง 6 ตำบล</li>
+    <li><b>คาร์บอนเป็นค่าประมาณเชิงเปรียบเทียบ:</b> แบบจำลอง NDVI ไม่พบแนวโน้มที่มีนัยสำคัญ ควรปรับเทียบด้วยแปลงสำรวจก่อนรายงานเป็นปริมาณจริง</li>
+  </ul>
+  <p class="note">ข้อจำกัด: ปี 2015 ไม่มีข้อมูล Dynamic World และมีภาพ Sentinel-2 เพียง 5 ภาพ · ปี 2026 ข้อมูลไม่ครบปี · Sentinel-2 ก่อนปี 2019 เป็นระดับ L1C · Dynamic World ประเมินสิ่งปลูกสร้างสูงเกินจริงในพื้นที่สวนบ้าน</p></div>
+
+  <h2>ดาวน์โหลด</h2>
+  <div class="dl">
+    <a href="report/bangkrachao_report_2015-2026.pdf" target="_blank">รายงาน PDF</a>
+    <a href="report/bangkrachao_report_2015-2026.docx" class="alt">รายงาน Word (.docx)</a>
+    <a href="data/bangkachao_yearly_2015_2026.csv" class="alt">ข้อมูลรายปี CSV (หน่วยเฮกตาร์)</a>
+  </div>
+  <p class="note">รายงานมีตารางภาพรวม 6 ตาราง และภาคผนวกตารางรายตำบลครบทุกปี 2015–2026 ปีที่ข้อมูลขาดมีหมายเหตุใต้ตาราง · หน่วยพื้นที่ในรายงานเป็นไร่ (1 เฮกตาร์ = 6.25 ไร่) ส่วนไฟล์ CSV เป็นข้อมูลดิบจาก Earth Engine ใช้หน่วยเฮกตาร์</p>
+
+  <h2>รายงานฉบับเต็ม</h2>
+  <iframe src="report/bangkrachao_report_2015-2026.pdf" title="รายงานฉบับเต็ม"></iframe>
+</main>
+</body>
+</html>
