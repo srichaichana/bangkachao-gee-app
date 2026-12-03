@@ -20,7 +20,6 @@ Google Cloud / Earth Engine project: **`ee-jamroon1`**.
 
 ```
 bangkachao-gee-app/
-├── gee/app.js                 # Earth Engine app (Code Editor JavaScript)
 ├── docs/index.html, logo.png   # Web page with header bar (GitHub Pages)
 ├── assets/logo.png, logo.tif  # Header logo (logo.tif is for Earth Engine upload)
 ├── boundary/bangkrachao_6tambon.geojson   # Study area (6 tambon), embedded in app.js
@@ -60,15 +59,7 @@ python python/upload_assets.py --project ee-jamroon1 --folder bangkachao \
 
 Vectors are reprojected to EPSG:4326 and shared publicly. The script prints a `userLayers` block to paste into `gee/app.js`.
 
-## 2. Configure
-
-In `gee/app.js`, set:
-- `CONFIG.userLayers` — your other layers, such as land use or roads.
-- The `CARBON` parameters.
-
-The study-area boundary is already built in.
-
-## 3. Upload the logo
+## 2. Upload the logo
 
 Earth Engine apps can only show images that are Earth Engine assets, so the logo is provided as a GeoTIFF.
 
@@ -78,15 +69,15 @@ Earth Engine apps can only show images that are Earth Engine assets, so the logo
 
 Until the logo is uploaded, the app runs without it. Change `CONFIG.logoSize` to make the logo bigger or smaller.
 
-## 4. Add to an Earth Engine repository and publish
+## 3. Add to an Earth Engine repository and publish
 
 1. Open https://code.earthengine.google.com → **Scripts → NEW → Repository**, name it `bangkachao`, add a file `app`, paste `gee/app.js`, **Save**, **Run**.
 2. **Apps → NEW APP**:
-   - Project: `ee-jamroon1`
-   - Name: `bangkachao-explorer`
-   - Source: `users/YOUR_EE_USER/bangkachao:app`
+   - Project: ``
+   - Name: ``
+   - Source: ``
    - Access: public → **Publish**
-3. URL: `https://ee-jamroon1.projects.earthengine.app/view/bangkachao-explorer`
+3. URL: `https://./view/bangkachao-explorer`
 
 Optional — keep the EE repository synced with Git:
 ```bash
