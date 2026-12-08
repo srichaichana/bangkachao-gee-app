@@ -10,9 +10,10 @@
 <style>
   :root {
     --bar-h: 72px;
-    /* Pixels of the embedded page to hide under the bar (0 = none).
-       Raise it (e.g. 64) if an Earth Engine banner shows at the top. */
-    --crop-top: 0px;
+    /* Height of the Google Earth Engine Apps banner to hide (logo + search bar).
+       If a thin strip of the banner still shows, raise it (e.g. 68px);
+       if the top of the app panel is cut, lower it (e.g. 60px). */
+    --crop-top: 64px;
     --green-dark: #0f3d2e;
     --green: #1b5e20;
     --gold: #c9a227;
@@ -78,7 +79,7 @@
                   border-radius: 8px; padding: 8px 18px; cursor: pointer; }
 
   @media (max-width: 700px) {
-    :root { --bar-h: 64px; }
+    :root { --bar-h: 64px; --crop-top: 56px; }   /* the banner is shorter on phones */
     .titles .th { font-size: 16px; line-height: 1.4; } 
     .titles .en { font-size: 11px; }
     nav button { padding: 5px 9px; font-size: 12px; }
