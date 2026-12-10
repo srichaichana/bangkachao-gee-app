@@ -70,7 +70,20 @@
   .menu a:hover { background: #e8f5e9; }
   .menu small { color: #78909c; }
 
-  .frame-wrap { position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0; overflow: hidden; background: #eef3ee; }
+  .frame-wrap { position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0; overflow: hidden; background: #eef3ee;
+                height: calc(100vh - var(--bar-h)); height: calc(100dvh - var(--bar-h)); }
+
+  /* แถบสำรองบนมือถือ: เปิดแอป GEE โดยตรง ถ้าในกรอบไม่ขึ้น */
+  #fallback {
+    position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 15;
+    display: none; align-items: center; gap: 10px; padding: 10px 12px;
+    background: #fff; color: var(--green-dark); border-radius: 12px; border-top: 3px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(0,0,0,.25); font-size: 13px; line-height: 1.35;
+  }
+  #fallback.show { display: flex; }
+  #fallback a { flex: none; background: var(--green); color: #fff; text-decoration: none;
+                border-radius: 8px; padding: 8px 12px; font-weight: 600; white-space: nowrap; }
+  #fallback button { flex: none; background: none; border: 0; font-size: 18px; color: #78909c; cursor: pointer; }
   iframe {
     position: absolute; left: 0; width: 100%; border: 0;
     top: calc(-1 * var(--crop-top)); height: calc(100% + var(--crop-top));
@@ -97,9 +110,11 @@
   nav .narrow { display: none; }
 
   @media (max-width: 700px) {
-    :root { --bar-h: 64px; --crop-top: 56px; }   /* the banner is shorter on phones */
-    .titles .th { font-size: 16px; line-height: 1.4; } 
-    .titles .en { font-size: 11px; }
+    :root { --bar-h: 56px; --crop-top: 56px; }   /* the banner is shorter on phones */
+    header { gap: 8px; padding: 0 10px; }
+    header img { height: 40px; }
+    .titles .th { font-size: 15px; line-height: 1.4; }
+    .titles .en { display: none; }                 /* phones: keep the bar compact */
     nav button, nav a.btn, nav summary { padding: 5px 9px; font-size: 12px; }
     nav a.wide, nav details.wide, nav button.wide { display: none; }   /* phones: only the Documents menu and About */
     nav button { white-space: nowrap; }
@@ -138,6 +153,7 @@
         <a href="report.html" target="_blank" rel="noopener">รายงาน <small>HTML</small></a>
         <a href="report/bangkrachao_report_2015-2026.pdf" target="_blank" rel="noopener">รายงาน <small>PDF</small></a>
         <a href="slides/bangkrachao_green_space_monitor.pdf" target="_blank" rel="noopener">สไลด์ <small>PDF</small></a>
+        <a class="app-link" href="#" target="_blank" rel="noopener">เปิดแผนที่เต็มจอ <small>Full app</small></a>
       </div>
     </details>
     <button onclick="document.getElementById('about').showModal()">เกี่ยวกับ / About</button>
@@ -149,7 +165,14 @@
     <div class="spinner"></div>
     <div>กำลังโหลดแผนที่… / Loading map…</div>
   </div>
-  <iframe id="app" title="Bang Krachao Earth Engine App" allow="fullscreen; geolocation"></iframe>
+  <iframe id="app" title="Bang Krachao Earth Engine App" allow="fullscreen; geolocation"
+          loading="eager" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<div id="fallback" role="status">
+  <span>ถ้าแผนที่ไม่ขึ้นบนมือถือ แตะเพื่อเปิดแอปโดยตรง<br><small>Map not showing? Open the app directly.</small></span>
+  <a class="app-link" href="#" target="_blank" rel="noopener">เปิดแอป</a>
+  <button type="button" aria-label="ปิด" onclick="this.parentNode.classList.remove('show')">✕</button>
 </div>
 
 <dialog id="about">
@@ -167,9 +190,22 @@
   // Earth Engine app address — change if the app name changes.
   var APP_URL = 'https://ee-jamroon1.projects.earthengine.app/view/bangkachao-green-space-monitor';
   var frame = document.getElementById('app');
+  var IS_PHONE = window.matchMedia('(max-width: 700px)').matches ||
+                 /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  // ลิงก์ "เปิดแอปโดยตรง" ทุกจุดใช้ที่อยู่เดียวกัน
+  document.querySelectorAll('.app-link').forEach(function (a) { a.href = APP_URL; });
+
   frame.addEventListener('load', function () {
     document.getElementById('loading').classList.add('hide');
   });
+
+  // มือถือ: แอป GEE ใช้เวลาโหลดนาน และเบราว์เซอร์บางตัว (iOS) อาจไม่แสดงแอปในกรอบ
+  // แสดงแถบให้เปิดแอปโดยตรงหลัง 12 วินาที
+  if (IS_PHONE) {
+    setTimeout(function () { document.getElementById('fallback').classList.add('show'); }, 12000);
+  }
+
   frame.src = APP_URL;
   // close an open menu when another opens or when clicking elsewhere
   var menus = document.querySelectorAll('nav details');
