@@ -2,6 +2,14 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics 4: สถิติผู้เข้าชม -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1VXRTQBZ51"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-1VXRTQBZ51');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ระบบติดตามพื้นที่สีเขียวบางกระเจ้า | Bang Krachao Green Space Monitor</title>
 <link rel="icon" href="logo.png">
@@ -194,6 +202,23 @@
   });
   document.addEventListener('click', function (e) {
     if (!e.target.closest('nav details')) menus.forEach(function (o) { o.open = false; });
+  });
+  // ----- สถิติ: นับการเปิดเอกสาร และการเปิดหน้าต่าง "เกี่ยวกับ" -----
+  function track(name, params) { if (window.gtag) { gtag('event', name, params || {}); } }
+  document.querySelectorAll('nav a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      track('open_document', {
+        document_name: a.textContent.replace(/\s+/g, ' ').trim(),
+        document_path: a.getAttribute('href'),
+        device_layout: IS_PHONE ? 'mobile' : 'desktop'
+      });
+    });
+  });
+  document.querySelector('nav button').addEventListener('click', function () {
+    track('open_about', {device_layout: IS_PHONE ? 'mobile' : 'desktop'});
+  });
+  frame.addEventListener('load', function () {
+    track('map_loaded', {device_layout: IS_PHONE ? 'mobile' : 'desktop'});
   });
 </script>
 </body>
