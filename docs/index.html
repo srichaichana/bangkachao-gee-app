@@ -194,7 +194,9 @@
                  /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   // ลิงก์ "เปิดแอปโดยตรง" ทุกจุดใช้ที่อยู่เดียวกัน
-  document.querySelectorAll('.app-link').forEach(function (a) { a.href = APP_URL; });
+  document.querySelectorAll('.app-link').forEach(function (a) {
+    a.href = IS_PHONE ? APP_URL + '#m=1&w=' + Math.round(window.innerWidth) : APP_URL;
+  });
 
   frame.addEventListener('load', function () {
     document.getElementById('loading').classList.add('hide');
@@ -206,7 +208,10 @@
     setTimeout(function () { document.getElementById('fallback').classList.add('show'); }, 12000);
   }
 
-  frame.src = APP_URL;
+  // บอกแอป GEE ว่าเป็นมือถือ และความกว้างจอ (แอปอ่านด้วย ui.url.get)
+  frame.src = IS_PHONE
+    ? APP_URL + '#m=1&w=' + Math.round(window.innerWidth)
+    : APP_URL;
   // close an open menu when another opens or when clicking elsewhere
   var menus = document.querySelectorAll('nav details');
   menus.forEach(function (d) {
